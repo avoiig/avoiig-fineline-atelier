@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fineline Atelier — Conversor de Risco de Bordado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3ecea;
+      --surface: #f3ecea;
+      --shadow-dark: #d9cdc9;
+      --shadow-light: #ffffff;
+      --rose: #c98f94;
+      --rose-deep: #9f676c;
+      --ink: #4a3739;
+      --muted: #8c7577;
+      --sage: #8da087;
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      min-height: 100vh;
+      padding: 36px 24px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 30px;
+      padding: 0 6px;
+    }
+
+    .brand h1 {
+      font-family: var(--serif);
+      font-size: 2.3rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .brand h1 em {
+      color: var(--rose-deep);
+      font-style: italic;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .signature-pill {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--rose-deep);
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+    }
+
+    .workspace {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .neu-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: 10px 10px 24px var(--shadow-dark), -10px -10px 24px var(--shadow-light);
+    }
+
+    .neu-inset {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      box-shadow: inset 5px 5px 11px var(--shadow-dark), inset -5px -5px 11px var(--shadow-light);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--rose-deep);
+      margin-bottom: 14px;
+    }
+
+    .upload-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 22px;
+      border: 1px dashed rgba(201, 143, 148, 0.45);
+    }
+
+    .upload-zone:hover {
+      transform: translateY(-1px);
+    }
+
+    .upload-zone span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .upload-zone strong {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    input[type="file"] { display: none; }
+
+    .control {
+      margin-bottom: 18px;
+    }
+
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .control input[type="range"] {
+      width: 100%;
+      accent-color: var(--rose);
+      cursor: pointer;
+    }
+
+    .text-input, select {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      outline: none;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--ink);
+      background: var(--surface);
+      border-radius: 14px;
+      box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .neu-btn {
+      border: none;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 11px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 5px 5px 11px var(--shadow-dark), -5px -5px 11px var(--shadow-light);
+      transition: all 0.18s ease;
+    }
+
+    .neu-btn:active, .neu-btn.active {
+      box-shadow: inset 4px 4px 9px var(--shadow-dark), inset -4px -4px 9px var(--shadow-light);
+      color: var(--rose-deep);
+    }
+
+    .neu-btn.primary {
+      background: linear-gradient(145deg, #d59ca1, #bc8085);
+      color: #fffaf9;
+      box-shadow: 6px 6px 14px #cfc0bc, -5px -5px 12px #ffffff;
+    }
+
+    .neu-btn.primary:active {
+      box-shadow: inset 3px 3px 8px #9e686d, inset -3px -3px 8px #dfb0b4;
+    }
+
+    .preview-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .hoop-frame {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 18px;
+      background: var(--surface);
+      box-shadow: 14px 14px 28px var(--shadow-dark), -14px -14px 28px var(--shadow-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hoop-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #fdfbf9;
+      box-shadow: inset 7px 7px 16px #dfd3cf, inset -7px -7px 16px #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 28px;
+    }
+
+    .hoop-inner img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      opacity: 0.92;
+    }
+
+    .empty-hint {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #b49ea0;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .palette-box {
+      width: 100%;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px 8px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+    }
+
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.14);
+    }
+
+    .swatch-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
+    }
+
+    .swatch-meta strong {
+      font-size: 0.72rem;
+      color: var(--ink);
+    }
+
+    .swatch-meta span {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+      min-height: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Fineline <em>Atelier</em></h1>
+      <p>Conversor minimalista de ilustrações e fotos para risco de bordado (SVG &amp; PDF)</p>
+    </div>
+    <div class="signature-pill">por avoiig</div>
+  </header>
+
+  <main class="workspace">
+    <aside class="neu-card">
+      <div class="section-title">Ajustes do Risco</div>
+
+      <label class="upload-zone neu-inset" for="fileInput">
+        <strong>Escolher imagem de referência</strong>
+        <span id="fileName">PNG, JPG ou WebP</span>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" />
+
+      <div class="control">
+        <label>Título da folha PDF</label>
+        <input type="text" id="patternTitle" class="text-input" value="Risco Botânico" />
+      </div>
+
+      <div class="segmented">
+        <button class="neu-btn active" id="modeCanny" type="button">Traço Canny</button>
+        <button class="neu-btn" id="modeAdaptive" type="button">Linha Suave</button>
+      </div>
+
+      <div class="control">
+        <label>Suavização do fundo <span id="blurVal">5</span></label>
+        <input type="range" id="blurRange" min="1" max="11" step="2" value="5" />
+      </div>
+
+      <div class="control">
+        <label>Sensibilidade do traço <span id="lowVal">45</span></label>
+        <input type="range" id="lowRange" min="10" max="130" value="45" />
+      </div>
+
+      <div class="control">
+        <label>Espessura <span id="thickVal">1</span></label>
+        <input type="range" id="thickRange" min="1" max="4" value="1" />
+      </div>
+
+      <div class="control">
+        <label>Tamanho do bastidor <span id="hoopVal">16 cm</span></label>
+        <input type="range" id="hoopRange" min="10" max="24" value="16" />
+      </div>
+
+      <button class="neu-btn primary" id="processBtn" type="button" style="width: 100%; margin-top: 6px;">
+        Extrair Risco Fineline
+      </button>
+    </aside>
+
+    <section class="neu-card preview-stage">
+      <div class="hoop-frame">
+        <div class="hoop-inner" id="hoopInner">
+          <p class="empty-hint">Envie uma ilustração ou foto<br />para desenhar seu risco<br />dentro do bastidor</p>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="neu-btn" id="downloadSvgBtn" type="button" disabled>Baixar SVG</button>
+        <button class="neu-btn primary" id="downloadPdfBtn" type="button" disabled>Exportar Folha PDF</button>
+      </div>
+
+      <div class="status" id="statusMsg"></div>
+
+      <div class="palette-box neu-inset">
+        <div class="section-title" style="text-align: center; margin-bottom: 4px;">Paleta de Linhas Sugerida</div>
+        <div class="swatches" id="swatches">
+          <span style="font-size: 0.78rem; color: var(--muted);">A paleta aparecerá aqui após processar a imagem.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentFile = null;
+    let currentMode = "canny";
+    let lastResult = null;
+
+    const fileInput = document.getElementById("fileInput");
+    const fileName = document.getElementById("fileName");
+    const blurRange = document.getElementById("blurRange");
+    const lowRange = document.getElementById("lowRange");
+    const thickRange = document.getElementById("thickRange");
+    const hoopRange = document.getElementById("hoopRange");
+    const hoopInner = document.getElementById("hoopInner");
+    const statusMsg = document.getElementById("statusMsg");
+    const swatchesEl = document.getElementById("swatches");
+    const downloadSvgBtn = document.getElementById("downloadSvgBtn");
+    const downloadPdfBtn = document.getElementById("downloadPdfBtn");
+
+    blurRange.oninput = () => (document.getElementById("blurVal").textContent = blurRange.value);
+    lowRange.oninput = () => (document.getElementById("lowVal").textContent = lowRange.value);
+    thickRange.oninput = () => (document.getElementById("thickVal").textContent = thickRange.value);
+    hoopRange.oninput = () => (document.getElementById("hoopVal").textContent = `${hoopRange.value} cm`);
+
+    document.getElementById("modeCanny").onclick = (e) => {
+      currentMode = "canny";
+      e.target.classList.add("active");
+      document.getElementById("modeAdaptive").classList.remove("active");
+    };
+
+    document.getElementById("modeAdaptive").onclick = (e) => {
+      currentMode = "adaptive";
+      e.target.classList.add("active");
+      document.getElementById("modeCanny").classList.remove("active");
+    };
+
+    fileInput.onchange = () => {
+      if (fileInput.files.length) {
+        currentFile = fileInput.files[0];
+        fileName.textContent = currentFile.name;
+        processImage();
+      }
+    };
+
+    document.getElementById("processBtn").onclick = processImage;
+
+    async function readJsonResponse(response) {
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.includes("json")) {
+        if (response.status >= 500) {
+          throw new Error(
+            `A API falhou com HTTP ${response.status}. Consulte o traceback no terminal onde ` +
+            "o servidor foi iniciado (py app.py)."
+          );
+        }
+        throw new Error(
+          `O servidor retornou uma página HTML em vez de JSON (HTTP ${response.status}). ` +
+          "Confirme se o servidor Flask está em execução."
+        );
+      }
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || `Erro HTTP ${response.status}.`);
+      return data;
+    }
+
+    async function processImage() {
+      if (!currentFile) {
+        statusMsg.textContent = "Selecione uma imagem primeiro.";
+        return;
+      }
+      statusMsg.textContent = "Extraindo contornos delicados...";
+      const fd = new FormData();
+      fd.append("image", currentFile);
+      fd.append("blur", blurRange.value);
+      fd.append("low_t", lowRange.value);
+      fd.append("high_t", Math.round(Math.min(250, Number(lowRange.value) * 2.5)));
+      fd.append("thickness", thickRange.value);
+      fd.append("mode", currentMode);
+
+      try {
+        const res = await fetch("/api/process", { method: "POST", body: fd });
+        const data = await readJsonResponse(res);
+
+        lastResult = data;
+        hoopInner.innerHTML = `<img src="${data.preview_png}" alt="Risco extraído" />`;
+        statusMsg.textContent = `${data.paths} traços vetoriais prontos para bordar.`;
+        downloadSvgBtn.disabled = false;
+        downloadPdfBtn.disabled = false;
+
+        swatchesEl.innerHTML = data.palette
+          .map(
+            (p) => `
+            <div class="swatch">
+              <div class="swatch-dot" style="background:${p.hex}"></div>
+              <div class="swatch-meta">
+                <strong>DMC ${p.code}</strong>
+                <span>${p.name}</span>
+              </div>
+            </div>`
+          )
+          .join("");
+      } catch (err) {
+        statusMsg.textContent = err.message;
+      }
+    }
+
+    downloadSvgBtn.onclick = () => {
+      if (!lastResult) return;
+      const blob = new Blob([lastResult.svg], { type: "image/svg+xml;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "risco-bordado.svg";
+      a.click();
+    };
+
+    downloadPdfBtn.onclick = async () => {
+      if (!lastResult) return;
+      statusMsg.textContent = "Gerando folha PDF para impressão...";
+      try {
+        const res = await fetch("/api/export-pdf", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            preview_png: lastResult.preview_png,
+            title: document.getElementById("patternTitle").value || "Risco de Bordado",
+            hoop_cm: Number(hoopRange.value),
+            palette: lastResult.palette
+          })
+        });
+        if (!res.ok) {
+          await readJsonResponse(res);
+          throw new Error(`Erro HTTP ${res.status} ao gerar o PDF.`);
+        }
+        if (!(res.headers.get("content-type") || "").includes("application/pdf")) {
+          throw new Error("O servidor não retornou um arquivo PDF.");
+        }
+
+        const blob = await res.blob();
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "risco-bordado.pdf";
+        a.click();
+        statusMsg.textContent = "Folha PDF exportada com sucesso.";
+      } catch (err) {
+        statusMsg.textContent = err.message;
+      }
+    };
+  </script>
+</body>
+</html>
